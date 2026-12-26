@@ -742,3 +742,139 @@ body::before {
 @media (prefers-reduced-motion: reduce) {
   .urgent-strip strong::before { animation: none; }
 }
+
+
+/* ============================================================
+   ESBOÇO v3 — CTA urgente, relógio na faixa, situação, plantão
+   ============================================================ */
+
+/* 1. CTA flutuante de urgência — aba lateral fixa no desktop */
+.urgent-float {
+  position: fixed; right: 0; top: 50%; z-index: 61;
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 16px 11px; border-radius: 10px 0 0 10px;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  background: linear-gradient(180deg, #f1dca6, #c9a45c);
+  color: #0a1526; font-weight: 800; font-size: .74rem;
+  letter-spacing: .14em; text-transform: uppercase; text-decoration: none;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .42);
+  animation: urgentPulse 2.4s ease-out infinite;
+  transition: filter .2s ease, padding .2s ease;
+}
+.urgent-float:hover { filter: brightness(1.06); padding-right: 16px; }
+.urgent-float .uf-short { display: none; }
+.urgent-float::before {
+  content: ""; width: 9px; height: 9px; border-radius: 50%; flex: 0 0 auto;
+  background: #b3261e; box-shadow: 0 0 0 0 rgba(179, 38, 30, .55);
+  animation: blinkDot 1.8s ease-out infinite;
+}
+@keyframes urgentPulse {
+  0%   { box-shadow: 0 14px 34px rgba(0, 0, 0, .42), 0 0 0 0 rgba(201, 164, 92, .55); }
+  70%  { box-shadow: 0 14px 34px rgba(0, 0, 0, .42), 0 0 0 16px rgba(201, 164, 92, 0); }
+  100% { box-shadow: 0 14px 34px rgba(0, 0, 0, .42), 0 0 0 0 rgba(201, 164, 92, 0); }
+}
+/* o pulso sai do float do WhatsApp e migra para o CTA */
+.whatsapp-float::after { display: none; }
+
+/* 2. relógio local na faixa urgente */
+.strip-now {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 3px 12px; border-radius: 100px;
+  background: rgba(61, 44, 16, .12); border: 1px solid rgba(61, 44, 16, .28);
+  font-size: .8rem; font-weight: 600; white-space: nowrap;
+}
+.strip-now i {
+  width: 7px; height: 7px; border-radius: 50%; background: #1f7a3d;
+  animation: stripBlink 2s ease-in-out infinite;
+}
+.strip-now b { font-weight: 800; font-variant-numeric: tabular-nums; }
+@keyframes stripBlink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* 3. chips de situação no formulário */
+.situacao { border: 0; margin: 0 0 20px; padding: 0; }
+.situacao legend {
+  padding: 0; margin-bottom: 8px; color: var(--navy);
+  font-size: .82rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+}
+.situacao { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.situacao legend { grid-column: 1 / -1; }
+.situacao label { position: relative; cursor: pointer; }
+.situacao input { position: absolute; opacity: 0; pointer-events: none; }
+.situacao span {
+  display: flex; align-items: center; min-height: 46px; padding: 10px 14px;
+  border: 1px solid #cfd5dd; border-radius: var(--radius);
+  background: #fbfcfd; color: var(--muted);
+  font-size: .88rem; font-weight: 600; line-height: 1.25;
+  transition: border-color .2s, background .2s, color .2s, box-shadow .2s;
+}
+.situacao label:hover span { border-color: var(--gold); }
+.situacao input:focus-visible + span { box-shadow: 0 0 0 3px rgba(201, 164, 92, .35); }
+.situacao input:checked + span {
+  background: var(--navy); border-color: var(--navy); color: var(--gold-2);
+}
+.situacao input:checked + span::before {
+  content: ""; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--gold); margin-right: 9px; flex: 0 0 auto;
+}
+
+/* 7. selo Plantão 24h no hero-trust */
+.hero-trust li.plantao::before {
+  content: ""; top: .42em; width: 9px; height: 9px; border-radius: 50%;
+  background: #b3261e; box-shadow: 0 0 0 0 rgba(179, 38, 30, .5);
+  animation: blinkDot 1.8s ease-out infinite;
+}
+@media (max-width: 640px) {
+  .urgent-float {
+    top: auto; bottom: 132px; right: 14px;
+    writing-mode: horizontal-tb;
+    transform: none;
+    border-radius: 100px;
+    padding: 10px 14px 10px 12px;
+    font-size: .68rem; letter-spacing: .05em;
+  }
+  .urgent-float:hover { padding-right: 14px; }
+  .urgent-float .uf-full { display: none; }
+  .urgent-float .uf-short { display: inline; }
+  .situacao { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .urgent-float, .urgent-float::before, .strip-now i, .hero-trust li.plantao::before { animation: none; }
+}
+
+
+/* ============================================================
+   CAMPANHA — FLAGRANTE + AUDIÊNCIA DE CUSTÓDIA
+   ============================================================ */
+.timeline {
+  padding: clamp(66px, 7.5vw, 104px) max(clamp(22px, 7vw, 108px), calc((100vw - 1320px) / 2));
+  background: #faf7f0;
+  border-top: 1px solid rgba(201, 164, 92, .3);
+}
+.timeline .section-heading { margin-bottom: 38px; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.steps li {
+  position: relative; padding: 24px 22px 26px; background: #fff;
+  border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 8px;
+  box-shadow: var(--shadow-md);
+}
+.steps .step-n {
+  display: block; margin-bottom: 10px; color: var(--gold-dk);
+  font-family: var(--font-display); font-size: 1.55rem; font-weight: 700; line-height: 1;
+}
+.steps h3 { margin: 0 0 8px; color: var(--navy); font-size: clamp(1.2rem, 1.6vw, 1.35rem); font-weight: 600; }
+.steps p { margin: 0; color: var(--muted); font-size: .94rem; line-height: 1.65; }
+.steps li.is-deadline { border-top-color: #b3261e; }
+.steps .step-tag {
+  position: absolute; top: 16px; right: 16px; padding: 3px 10px; border-radius: 100px;
+  background: #fbeceb; border: 1px solid rgba(179, 38, 30, .35); color: #8f1f19;
+  font-size: .66rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+}
+.timeline-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 34px; }
+.timeline .button.secondary { border-color: rgba(6, 15, 31, .35); color: var(--navy); }
+.timeline .button.secondary:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+@media (max-width: 1020px) { .steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) {
+  .steps { grid-template-columns: 1fr; }
+  .timeline-actions .button { width: 100%; }
+}
